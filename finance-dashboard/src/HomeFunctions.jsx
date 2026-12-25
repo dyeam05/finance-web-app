@@ -134,19 +134,23 @@ export function IncomeAndExpenses() {
     );
 };
 
-export function DynamicForm() {
-    const [inputFields, setInputFields] = useState([{value: ''}]);
+export function DynamicForm({formId}) {
+    const [inputFields, setInputFields] = useState([{value1: '', value2: '', value3: ''}]);
 
     // Handle input change
-    const handleInputChange = (index, event) => {
-        const values = [...inputFields];
-        values[index].value = event.target.value;
-        setInputFields(values);
-    };
+    const handleInputChange = (index, valueKey, event) => {
+        const { value } = event.target;
+
+        setInputFields((prevFields) =>
+            prevFields.map((field, i) =>
+                i === index ? { ...field, [valueKey]: value } : field
+            )
+        );
+      };
 
     // Add new field
     const handleAddFields = () => {
-        setInputFields([...inputFields, { value: ''}]);
+        setInputFields([...inputFields, { value1: '', value2: '', value3: '' }]);
     };
 
     // Remove field
@@ -163,31 +167,38 @@ export function DynamicForm() {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} id={formId}>
             {inputFields.map((inputField, index) => (
                 <div className='row'>
                     <div className='col mb-3'>
-                        <label for='expenseName' className='form-label'>Name</label>
-                        <input type='text' className='form-control' id='expenseName' aria-describedby='expenseNameHelp'></input>
+                        <label htmlFor='expenseName' className='form-label'>Name</label>
+                        <input type='text' onChange={(event) => handleInputChange(index, 'value1', event)} className='form-control' id='expenseName' aria-describedby='expenseNameHelp'></input>
                         <div id='expenseNameHelp' className='form-text'>Add a name to this expense</div>
                     </div>
                     <div className='col mb-3'>
-                        <label for='expenseType' className='form-label'>Type</label>
-                        <input type='text' className='form-control' id='expenseType' aria-describedby='expenseTypeHelp'></input>
+                        <label htmlFor='expenseType' className='form-label'>Type</label>
+                        <input type='text' onChange={(event) => handleInputChange(index, 'value2', event)} className='form-control' id='expenseType' aria-describedby='expenseTypeHelp'></input>
                         <div id='expenseTypeHelp' className='form-text'>Select Expense Type (i.e. Gas, Incidentals, Bills, etc.)</div>
                     </div>
                     <div className='col mb-3'>
-                        <label for='expenseAmount' className='form-label'>Amount</label>
-                        <input type='text' className='form-control' id='expenseAmount' aria-describedby='expenseAmountHelp'></input>
+                        <label htmlFor='expenseAmount' className='form-label'>Amount</label>
+                        <input type='text' onChange={(event) => handleInputChange(index, 'value3', event)}  className='form-control' id='expenseAmount' aria-describedby='expenseAmountHelp'></input>
                         <div id='expenseAmountHelp' className='form-text'>Input total amount spent on expense (i.e. 3.50)</div>
                     </div>
                     <div className='col mb-3 align-content-center col-auto'>
-                        <button type='button mb-3' className='btn btn-sm btn-outline-secondary col-auto h-auto' onClick={handleAddFields}>
-                            <i className='bi bi-plus-circle'></i>
-                        </button>
-                        <button type='button mb-3' className='btn btn-sm btn-outline-danger col-auto h-auto' onClick={handleRemoveFields}>
-                            <i className='bi bi-x-circle'></i>
-                        </button>
+                        {
+                            index === inputFields.length - 1 && 
+                            <button type='button mb-3' className='btn btn-sm btn-outline-secondary col-auto h-auto' onClick={handleAddFields}>
+                                <i className='bi bi-plus-circle'></i>
+                            </button>
+                        }
+                        {
+                            index === inputFields.length - 1 && index !== 0 && 
+                            <button type='button mb-3' className='btn btn-sm btn-outline-danger col-auto h-auto' onClick={handleRemoveFields}>
+                                <i className='bi bi-x-circle'></i>
+                            </button>
+                        }
+
                      </div>
                 </div>
             ))}

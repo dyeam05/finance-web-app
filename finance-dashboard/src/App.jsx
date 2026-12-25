@@ -92,7 +92,7 @@ function App() {
             </div>
           </div>
 
-          <div className="modal fade" id="addExpenseModal" tabindex="-1" aria-labelledby="addExpenseModalLabel" aria-hidden="true">
+          <div className="modal fade" id="addExpenseModal" tabIndex="-1" aria-labelledby="addExpenseModalLabel" aria-hidden="true">
             <div className="modal-dialog modal-xl">
               <div className="modal-content">
                 <div className="modal-header">
@@ -100,17 +100,17 @@ function App() {
                   <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div className="modal-body">
-                  <DynamicForm></DynamicForm>
+                  <DynamicForm formId="add-expense"></DynamicForm>
                 </div>
                 <div className="modal-footer">
                   <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                  <button type="submit" className="btn btn-primary">Save Changes</button> 
+                  <button type="submit" className="btn btn-primary" form="add-expense">Save Changes</button> 
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="modal fade" id="addIncomeModal" tabindex="-1" aria-labelledby="addIncomeModalLabel" aria-hidden="true">
+          <div className="modal fade" id="addIncomeModal" tabIndex="-1" aria-labelledby="addIncomeModalLabel" aria-hidden="true">
             <div className="modal-dialog modal-xl">
               <div className="modal-content">
                 <div className="modal-header">
@@ -121,17 +121,17 @@ function App() {
                   <form>
                     <div className='row'>
                       <div className='col mb-3'>
-                        <label for='expenseName' className='form-label'>Name</label>
+                        <label htmlFor='expenseName' className='form-label'>Name</label>
                         <input type='text' className='form-control' id='expenseName' aria-describedby='expenseNameHelp'></input>
                         <div id='expenseNameHelp' className='form-text'>Add a name for this income source</div>
                       </div>
                       <div className='col mb-3'>
-                        <label for='expenseType' className='form-label'>Type</label>
+                        <label htmlFor='expenseType' className='form-label'>Type</label>
                         <input type='text' className='form-control' id='expenseType' aria-describedby='expenseTypeHelp'></input>
                         <div id='expenseTypeHelp' className='form-text'>Select Income Type (i.e. Paycheck, Gift, Money Transfer, etc.)</div>
                       </div>
                       <div className='col mb-3'>
-                        <label for='expenseAmount' className='form-label'>Amount</label>
+                        <label htmlFor='expenseAmount' className='form-label'>Amount</label>
                         <input type='text' className='form-control' id='expenseAmount' aria-describedby='expenseAmountHelp'></input>
                         <div id='expenseAmountHelp' className='form-text'>Input total amount made (i.e. 3.50)</div>
                       </div>
@@ -151,7 +151,7 @@ function App() {
             </div>
           </div>
 
-          <div className="modal fade" id="addSavingsModal" tabindex="-1" aria-labelledby="addSavingsModalLabel" aria-hidden="true">
+          <div className="modal fade" id="addSavingsModal" tabIndex="-1" aria-labelledby="addSavingsModalLabel" aria-hidden="true">
             <div className="modal-dialog modal-xl">
               <div className="modal-content">
                 <div className="modal-header">
@@ -162,17 +162,17 @@ function App() {
                   <form>
                     <div className='row'>
                       <div className='col mb-3'>
-                        <label for='expenseName' className='form-label'>Account Name</label>
+                        <label htmlFor='expenseName' className='form-label'>Account Name</label>
                         <input type='text' className='form-control' id='expenseName' aria-describedby='expenseNameHelp'></input>
                         <div id='expenseNameHelp' className='form-text'>Specify Name of Account for Contribution</div>
                       </div>
                       <div className='col mb-3'>
-                        <label for='expenseType' className='form-label'>Account Type</label>
+                        <label htmlFor='expenseType' className='form-label'>Account Type</label>
                         <input type='text' className='form-control' id='expenseType' aria-describedby='expenseTypeHelp'></input>
                         <div id='expenseTypeHelp' className='form-text'>Select Account Type (i.e. Bank, Retirement, etc.)</div>
                       </div>
                       <div className='col mb-3'>
-                        <label for='expenseAmount' className='form-label'>Amount</label>
+                        <label htmlFor='expenseAmount' className='form-label'>Amount</label>
                         <input type='text' className='form-control' id='expenseAmount' aria-describedby='expenseAmountHelp'></input>
                         <div id='expenseAmountHelp' className='form-text'>Input total amount contributed to savings (i.e. 3.50)</div>
                       </div>
@@ -192,7 +192,7 @@ function App() {
             </div>
           </div>
 
-          <div className="modal fade" id="addInvestmentsModal" tabindex="-1" aria-labelledby="addInvestmentsModalLabel" aria-hidden="true">
+          <div className="modal fade" id="addInvestmentsModal" tabIndex="-1" aria-labelledby="addInvestmentsModalLabel" aria-hidden="true">
             <div className="modal-dialog modal-xl">
               <div className="modal-content">
                 <div className="modal-header">
@@ -203,17 +203,17 @@ function App() {
                   <form>
                     <div className='row'>
                       <div className='col mb-3'>
-                        <label for='expenseName' className='form-label'>Account Name</label>
+                        <label htmlFor='expenseName' className='form-label'>Account Name</label>
                         <input type='text' className='form-control' id='expenseName' aria-describedby='expenseNameHelp'></input>
                         <div id='expenseNameHelp' className='form-text'>Specify Name of Account for Contribution</div>
                       </div>
                       <div className='col mb-3'>
-                        <label for='expenseType' className='form-label'>Account Type</label>
+                        <label htmlFor='expenseType' className='form-label'>Account Type</label>
                         <input type='text' className='form-control' id='expenseType' aria-describedby='expenseTypeHelp'></input>
                         <div id='expenseTypeHelp' className='form-text'>Select Account Type (i.e. Fidelity, SoFi, etc.)</div>
                       </div>
                       <div className='col mb-3'>
-                        <label for='expenseAmount' className='form-label'>Amount</label>
+                        <label htmlFor='expenseAmount' className='form-label'>Amount</label>
                         <input type='text' className='form-control' id='expenseAmount' aria-describedby='expenseAmountHelp'></input>
                         <div id='expenseAmountHelp' className='form-text'>Input total amount contributed to Investments (i.e. 3.50)</div>
                       </div>
